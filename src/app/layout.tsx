@@ -3,6 +3,8 @@ import { config } from '@fortawesome/fontawesome-svg-core';
 import type { Metadata, Viewport } from 'next';
 import { Barlow_Condensed, DM_Sans } from 'next/font/google';
 import { MotionConfig } from 'motion/react';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import { BookingProvider } from '@/components/BookingContext';
 import { BookingBubble } from '@/components/BookingBubble';
@@ -139,6 +141,8 @@ export default function RootLayout({
             </BookingProvider>
           </LenisProvider>
         </MotionConfig>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
