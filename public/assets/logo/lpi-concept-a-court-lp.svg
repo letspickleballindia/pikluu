@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="tA2">
+  <title id="tA2">Lets Pickleball India — Concept A v2: Court LP Monogram</title>
+  <!-- Crisp L (baseline + sideline) + unmistakable P (court arc bowl spanning 55% height + strong leg) + separated court ball -->
+  <path fill="#111111" d="M28 40 H68 V176 H108 V216 H28 Z"/>
+  <path fill="#111111" fill-rule="evenodd" d="M120 40 H176 A52 52 0 0 1 176 144 H158 V216 H120 Z M158 76 H172 A16 16 0 0 1 172 108 H158 Z"/>
+  <circle cx="204" cy="192" r="24" fill="#111111"/>
+</svg>

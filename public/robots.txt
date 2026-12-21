@@ -1,0 +1,76 @@
+# robots.txt for Lets Pickleball India (https://pikluu.com)
+# Optimized for core Google Search, Bing, and AI Answer/Search Engines (AEO/GEO)
+
+# Traditional Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Search, Citation & Answer Engines (Allow for maximum brand discovery)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI Foundation / Grounding Crawlers
+# Note: Allowed here to maximize brand representation across Gemini, ChatGPT & Claude.
+# To opt out of model training while keeping live search citations, change Allow to Disallow below.
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Default rule & keep unused internal asset kits out of crawl budget
+User-agent: *
+Allow: /
+Disallow: /assets/backgrounds/
+Disallow: /assets/components/
+Disallow: /assets/diagrams/
+Disallow: /assets/effects/
+Disallow: /assets/icons/
+Disallow: /assets/layout/
+Disallow: /assets/moments/
+Disallow: /assets/motion/
+Disallow: /assets/objects/
+Disallow: /assets/photos/
+Disallow: /assets/scenes/
+Disallow: /assets/ui/
+Disallow: /assets/starter.html
+Disallow: /assets/system.css
+Disallow: /assets/system.js
+
+Sitemap: https://pikluu.com/sitemap.xml
