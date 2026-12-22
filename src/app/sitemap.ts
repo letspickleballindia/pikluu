@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { YOIDEN_PRODUCTS } from '@/data/products';
 
 export const dynamic = 'force-static';
 
@@ -40,8 +41,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${SITE_URL}/shop`,
       lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.75,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
+    ...YOIDEN_PRODUCTS.map((product) => ({
+      url: `${SITE_URL}/shop/${product.slug}`,
+      lastModified,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
   ];
 }

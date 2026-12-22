@@ -31,7 +31,7 @@ export function SegmentedFilter<T extends string>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="flex shrink-0 flex-wrap items-center gap-2 md:inline-flex md:flex-nowrap md:gap-0 md:rounded-full md:border md:border-[#111b16]/10 md:bg-[#eef3ec] md:p-1"
+      className="flex shrink-0 flex-wrap items-center gap-2 md:inline-flex md:flex-nowrap md:gap-0 md:rounded-full md:border md:border-[#111b16]/10 md:bg-[#eef3ec] md:p-1 dark:md:border-white/14 dark:md:bg-[#162a20]"
     >
       {options.map((item) => {
         const isSelected = value === item;
@@ -39,7 +39,7 @@ export function SegmentedFilter<T extends string>({
           <button
             key={item}
             type="button"
-            className="lpi-seg__btn shrink-0 bg-[#eef3ec] md:bg-transparent"
+            className="lpi-seg__btn shrink-0 bg-[#eef3ec] dark:bg-[#162a20] md:bg-transparent dark:md:bg-transparent"
             aria-pressed={isSelected}
             onClick={() => onChange(item)}
           >
@@ -47,7 +47,7 @@ export function SegmentedFilter<T extends string>({
               <motion.span
                 layoutId={pillId}
                 aria-hidden="true"
-                className="absolute inset-0 rounded-full bg-[#0f2119]"
+                className="absolute inset-0 rounded-full bg-[#0f2119] dark:bg-[#d0f2bb]"
                 transition={{ type: 'spring', stiffness: 460, damping: 36 }}
               />
             ) : null}

@@ -38,10 +38,10 @@ export function SubpageHero({
 }: SubpageHeroProps) {
   const bgClass =
     surface === 'sage'
-      ? 'bg-[#f3f8f3]'
+      ? 'bg-[#f3f8f3] dark:bg-[#102019]'
       : surface === 'white'
-        ? 'bg-[#ffffff]'
-        : 'bg-[#faf3e6]';
+        ? 'bg-[#ffffff] dark:bg-[#0b1611]'
+        : 'bg-[#faf3e6] dark:bg-[#181511]';
 
   return (
     <section className={`${bgClass} pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24`}>
@@ -49,27 +49,24 @@ export function SubpageHero({
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, ease: LPI_EASE }}
-              className="inline-flex items-center rounded-full border border-[#111b16]/18 px-3.5 py-1 text-[15.5px] font-medium uppercase tracking-[0.14em] text-[#2d5634]"
+              className="inline-flex items-center rounded-full border border-[#111b16]/18 px-3.5 py-1 text-[15.5px] font-medium uppercase tracking-[0.14em] text-[#2d5634] dark:border-[#d0f2bb]/28 dark:text-[#a8e28c]"
             >
               {eyebrow}
             </motion.p>
             <motion.h1
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, delay: 0.06, ease: LPI_EASE }}
-              className="font-editorial mt-5 text-[clamp(42.5px,5.7vw,71.5px)] font-medium leading-[1.03] text-[#111b16]"
+              className="font-editorial mt-5 text-[clamp(42.5px,5.7vw,71.5px)] font-medium leading-[1.03] text-[#111b16] dark:text-[#eef4ee]"
             >
               {titleTop}{' '}
-              <span className="block pl-0 text-[#56635c] sm:pl-8">{titleAccent}</span>
+              <span className="block pl-0 text-[#56635c] dark:text-[#9cb1a5] sm:pl-8">{titleAccent}</span>
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, delay: 0.12, ease: LPI_EASE }}
-              className="mt-6 max-w-[50ch] text-[22px] leading-[1.65] text-[#4e5b54]"
+              className="mt-6 max-w-[50ch] text-[22px] leading-[1.65] text-[#4e5b54] dark:text-[#c2d0c7]"
             >
               {lead}
             </motion.p>
@@ -94,7 +91,7 @@ export function SubpageHero({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.44, delay: 0.2, ease: LPI_EASE }}
-                className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#111b16]/12 pt-5 text-[18px] font-medium text-[#2d5634]"
+                className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#111b16]/12 pt-5 text-[18px] font-medium text-[#2d5634] dark:border-white/14 dark:text-[#a8e28c]"
               >
                 {facts.map((fact) => (
                   <span key={fact}>{fact}</span>
@@ -105,10 +102,9 @@ export function SubpageHero({
 
           <div className="lg:col-span-6">
             <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.52, delay: 0.08, ease: LPI_EASE }}
-              className="lpi-zoom-frame aspect-[4/3] overflow-hidden rounded-[22px] bg-[#e6eee7]"
+              className="lpi-zoom-frame aspect-[4/3] overflow-hidden rounded-[22px] bg-[#e6eee7] dark:bg-[#172c22]"
             >
               <img
                 src={photo.webpSrc ?? photo.src}

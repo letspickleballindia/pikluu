@@ -1,11 +1,20 @@
 # robots.txt for Lets Pickleball India (https://pikluu.com)
 # Optimized for core Google Search, Bing, and AI Answer/Search Engines (AEO/GEO)
 
-# Traditional Search Engines
+# Traditional Search & Image / Messaging Preview Crawlers
 User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
 User-agent: Bingbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
 Allow: /
 
 # AI Search, Citation & Answer Engines (Allow for maximum brand discovery)

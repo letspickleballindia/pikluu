@@ -25,7 +25,7 @@ export function SiteFooter() {
   const { openBooking } = useBooking();
 
   return (
-    <footer className="bg-[#0f2119] text-white" id="contact">
+    <footer className="bg-[#0f2119] text-white dark:bg-[#07100c]" id="contact">
       <div className="lpi-container pt-20 pb-24 sm:pb-10 lg:pt-24 lg:pb-12">
         {/* Top CTA split + playful angled pills card (Coura footer signature) */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">

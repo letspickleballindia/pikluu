@@ -1,4 +1,5 @@
-import { BATCHES, BRAND, COACHES, COURTS, EVENTS_LIST, SHOP_ITEMS } from './academy';
+import { BATCHES, BRAND, COACHES, COURTS, EVENTS_LIST } from './academy';
+import { YOIDEN_PRODUCTS, type YoidenProduct } from './products';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pikluu.com').replace(
   /\/+$/,
@@ -318,18 +319,61 @@ export function buildShopSchema() {
       ]),
       {
         '@type': 'ItemList',
-        name: 'Pickleball Paddles, Balls & Gear for On-Court Demo in Mumbai',
-        itemListElement: SHOP_ITEMS.map((item, idx) => ({
+        name: 'Official Yoiden Pickleball Paddles & Balls in Kandivali East, Mumbai',
+        itemListElement: YOIDEN_PRODUCTS.map((item, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
           item: {
             '@type': 'Product',
             name: item.name,
+            sku: item.id,
             category: item.category,
-            description: `${item.spec}. ${item.trialNote}.`,
-            brand: { '@type': 'Brand', name: BRAND.name },
+            image: `${SITE_URL}${item.heroImage.src1000}`,
+            description: item.description,
+            url: `${SITE_URL}/shop/${item.slug}`,
+            brand: { '@type': 'Brand', name: item.brand },
+            offers: {
+              '@type': 'Offer',
+              url: `${SITE_URL}/shop/${item.slug}`,
+              priceCurrency: 'INR',
+              price: item.priceInr,
+              availability: 'https://schema.org/InStock',
+              itemCondition: 'https://schema.org/NewCondition',
+              seller: { '@type': 'Organization', name: BRAND.name },
+            },
           },
         })),
+      },
+    ],
+  };
+}
+
+export function buildProductDetailSchema(product: YoidenProduct) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Shop', path: '/shop' },
+        { name: product.shortName, path: `/shop/${product.slug}` },
+      ]),
+      {
+        '@type': 'Product',
+        name: product.name,
+        sku: product.id,
+        category: product.category,
+        image: product.gallery.map((img) => `${SITE_URL}${img.src1000}`),
+        description: product.description,
+        brand: { '@type': 'Brand', name: product.brand },
+        offers: {
+          '@type': 'Offer',
+          url: `${SITE_URL}/shop/${product.slug}`,
+          priceCurrency: 'INR',
+          price: product.priceInr,
+          availability: 'https://schema.org/InStock',
+          itemCondition: 'https://schema.org/NewCondition',
+          seller: { '@type': 'Organization', name: BRAND.name },
+        },
       },
     ],
   };

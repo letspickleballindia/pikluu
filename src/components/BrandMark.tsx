@@ -5,6 +5,7 @@ import { useId } from 'react';
 /**
  * Primary LPI "Frame LP" logo mark (designed via kaankiziltug/logo-design-skill, 100/100 svg_audit).
  * Square geometric badge framing crisp LP letterforms and a pickleball-yellow dot.
+ * In `dark` tone, auto-flips cleanly to warm-white badge when `html.dark` is active (zero flash).
  */
 export function BrandMark({
   size = 28,
@@ -13,9 +14,7 @@ export function BrandMark({
   size?: number;
   tone?: 'dark' | 'light';
 }) {
-  const bg = tone === 'light' ? '#fffdf8' : '#0f2119';
-  const letters = tone === 'light' ? '#0f2119' : '#fffdf8';
-  const dot = tone === 'light' ? '#2d5634' : '#dce84b';
+  const isLight = tone === 'light';
 
   return (
     <svg
@@ -26,14 +25,29 @@ export function BrandMark({
       aria-hidden="true"
       style={{ flex: 'none' }}
     >
-      <rect x="16" y="16" width="224" height="224" rx="44" fill={bg} />
-      <path fill={letters} d="M54 60 H84 V168 H114 V196 H54 Z" />
+      <rect
+        x="16"
+        y="16"
+        width="224"
+        height="224"
+        rx="44"
+        className={isLight ? 'fill-[#fffdf8]' : 'fill-[#0f2119] dark:fill-[#fffdf8]'}
+      />
       <path
-        fill={letters}
+        className={isLight ? 'fill-[#0f2119]' : 'fill-[#fffdf8] dark:fill-[#0f2119]'}
+        d="M54 60 H84 V168 H114 V196 H54 Z"
+      />
+      <path
+        className={isLight ? 'fill-[#0f2119]' : 'fill-[#fffdf8] dark:fill-[#0f2119]'}
         fillRule="evenodd"
         d="M126 60 H168 A40 40 0 0 1 168 140 H156 V196 H126 Z M156 88 H164 A12 12 0 0 1 164 112 H156 Z"
       />
-      <circle cx="190" cy="180" r="18" fill={dot} />
+      <circle
+        cx="190"
+        cy="180"
+        r="18"
+        className={isLight ? 'fill-[#2d5634]' : 'fill-[#dce84b] dark:fill-[#2d5634]'}
+      />
     </svg>
   );
 }

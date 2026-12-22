@@ -34,12 +34,12 @@ export function PageLoader() {
       role="status"
       aria-live="polite"
       aria-label="Loading Lets Pickleball India"
-      className="lpi-loader fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#faf3e6] px-6 text-[#0f2119]"
+      className="lpi-loader fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#faf3e6] px-6 text-[#0f2119] dark:bg-[#0b1611] dark:text-[#eef4ee]"
     >
       <svg
         aria-hidden="true"
         viewBox="0 0 600 400"
-        className="pointer-events-none absolute inset-0 h-full w-full text-[#0f2119] opacity-[0.045]"
+        className="pointer-events-none absolute inset-0 h-full w-full text-[#0f2119] opacity-[0.045] dark:text-[#d0f2bb] dark:opacity-[0.06]"
         preserveAspectRatio="xMidYMid slice"
         fill="none"
       >
@@ -61,23 +61,23 @@ export function PageLoader() {
             aria-hidden="true"
             className="drop-shadow-[0_18px_36px_rgba(15,33,25,0.16)]"
           >
-            <rect x="16" y="16" width="224" height="224" rx="44" fill="#0f2119" />
-            <path fill="#fffdf8" d="M54 60 H84 V168 H114 V196 H54 Z" />
+            <rect x="16" y="16" width="224" height="224" rx="44" className="fill-[#0f2119] dark:fill-[#fffdf8]" />
+            <path className="fill-[#fffdf8] dark:fill-[#0f2119]" d="M54 60 H84 V168 H114 V196 H54 Z" />
             <path
-              fill="#fffdf8"
+              className="fill-[#fffdf8] dark:fill-[#0f2119]"
               fillRule="evenodd"
               d="M126 60 H168 A40 40 0 0 1 168 140 H156 V196 H126 Z M156 88 H164 A12 12 0 0 1 164 112 H156 Z"
             />
-            <circle cx="190" cy="180" r="18" fill="#dce84b" className="lpi-loader__dot" />
+            <circle cx="190" cy="180" r="18" className="lpi-loader__dot fill-[#dce84b] dark:fill-[#2d5634]" />
           </svg>
         </div>
 
         <div className="relative mt-11 flex h-[34px] w-[260px] items-center">
           <div
-            className="relative h-[8px] w-[260px] overflow-hidden rounded-full bg-[#dce6d9]"
+            className="relative h-[8px] w-[260px] overflow-hidden rounded-full bg-[#dce6d9] dark:bg-[#1e382b]"
             aria-hidden="true"
           >
-            <div className="lpi-loader__bar absolute inset-0 rounded-full bg-gradient-to-r from-[#0f2119] via-[#1d4633] to-[#2d5634]" />
+            <div className="lpi-loader__bar absolute inset-0 rounded-full bg-gradient-to-r from-[#0f2119] via-[#1d4633] to-[#2d5634] dark:from-[#a8e28c] dark:via-[#d0f2bb] dark:to-[#dce84b]" />
           </div>
 
           <div className="lpi-loader__ball pointer-events-none absolute top-1/2 left-0 z-10 -mt-[15px]">
@@ -85,7 +85,7 @@ export function PageLoader() {
           </div>
         </div>
 
-        <p className="font-poster mt-5 text-[32px] font-bold tracking-[0.04em] text-[#0f2119] sm:text-[37px]">
+        <p className="font-poster mt-5 text-[32px] font-bold tracking-[0.04em] text-[#0f2119] dark:text-[#eef4ee] sm:text-[37px]">
           Let&apos;s Pick-A-Ball
         </p>
       </div>

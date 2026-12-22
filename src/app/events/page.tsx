@@ -46,7 +46,7 @@ export default function EventsPage() {
       <EventsShowcaseSection />
 
       {/* Corporate Leagues Band (Deep Forest #0F2119) */}
-      <section className="bg-[#0f2119] py-20 sm:py-24 text-white">
+      <section className="bg-[#0f2119] py-20 text-white dark:bg-[#07100c] sm:py-24">
         <div className="lpi-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <RevealBlock className="lg:col-span-6">

@@ -76,7 +76,15 @@ export function WhatsAppBookingForm({
       return;
     }
 
+    const trimmedNote = note.trim();
+    const urlMatch = trimmedNote.match(/(https:\/\/[^\s]+)/);
+    const previewUrl = urlMatch?.[1]?.replace(/[.,;!?]+$/, '');
+    const remainingNote = previewUrl
+      ? trimmedNote.replace(previewUrl, '').replace(/\n{3,}/g, '\n\n').trim()
+      : trimmedNote;
+
     const lines = [
+      ...(previewUrl ? [previewUrl, ''] : []),
       'Hello Sameer, I have an inquiry for Lets Pickleball India:',
       `Name: ${name.trim()}`,
       `Age Group: ${ageGroup}`,
@@ -85,8 +93,8 @@ export function WhatsAppBookingForm({
       `Selected Court: ${selectedCourtLabel}`,
       `Preferred Window: ${preferredSlot}`,
     ];
-    if (note.trim()) {
-      lines.push(`Notes: ${note.trim()}`);
+    if (remainingNote) {
+      lines.push(`Notes: ${remainingNote}`);
     }
 
     const waUrl = buildWhatsAppRedirectUrl('sameer', lines.join('\n'));
@@ -150,7 +158,7 @@ export function WhatsAppBookingForm({
             <FontAwesomeIcon
               icon={faChevronDown}
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[15.5px] text-[#55615b]"
+              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[15.5px] text-[#55615b] dark:text-[#b4c7bc]"
             />
           </div>
         </div>
@@ -209,13 +217,13 @@ export function WhatsAppBookingForm({
             <FontAwesomeIcon
               icon={faChevronDown}
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[15.5px] text-[#55615b]"
+              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[15.5px] text-[#55615b] dark:text-[#b4c7bc]"
             />
           </div>
         </div>
 
         <div className="lpi-field lpi-field--full">
-          <span className="text-[18px] font-medium text-[#111b16]">Choose court branch</span>
+          <span className="text-[18px] font-medium text-[#111b16] dark:text-[#e6efe8]">Choose court branch</span>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Choose court branch">
             {COURTS.map((court) => {
               const selected = courtId === court.id;
@@ -234,7 +242,7 @@ export function WhatsAppBookingForm({
                     <FontAwesomeIcon
                       icon={faLocationDot}
                       aria-hidden="true"
-                      className={`text-[16.5px] ${selected ? 'text-[#d0f2bb]' : 'text-[#2d5634]'}`}
+                      className={`text-[16.5px] ${selected ? 'text-[#d0f2bb] dark:text-[#173626]' : 'text-[#2d5634] dark:text-[#a8e28c]'}`}
                     />
                     <span>{court.name}</span>
                   </span>
@@ -264,7 +272,7 @@ export function WhatsAppBookingForm({
             <FontAwesomeIcon
               icon={faChevronDown}
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[15.5px] text-[#55615b]"
+              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[15.5px] text-[#55615b] dark:text-[#b4c7bc]"
             />
           </div>
         </div>
@@ -288,7 +296,7 @@ export function WhatsAppBookingForm({
             <FontAwesomeIcon
               icon={faChevronDown}
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[15.5px] text-[#55615b]"
+              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[15.5px] text-[#55615b] dark:text-[#b4c7bc]"
             />
           </div>
         </div>
@@ -318,12 +326,12 @@ export function WhatsAppBookingForm({
         </motion.button>
       </div>
 
-      <p className="mt-3 text-[18px] text-[#55615b]">
+      <p className="mt-3 text-[18px] text-[#55615b] dark:text-[#b4c7bc]">
         Redirects directly to Coach Sameer Shinde on WhatsApp with every filled detail. No email
         step.
       </p>
 
-      <p className="mt-2 min-h-[1.5em] text-[18px] font-medium text-[#111b16]" role="status">
+      <p className="mt-2 min-h-[1.5em] text-[18px] font-medium text-[#111b16] dark:text-[#eef4ee]" role="status">
         <AnimatePresence>
           {lastUrl ? (
             <motion.span
@@ -339,7 +347,7 @@ export function WhatsAppBookingForm({
                 href={lastUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#2d5634] underline underline-offset-4"
+                className="inline-flex items-center gap-1.5 text-[#2d5634] underline underline-offset-4 dark:text-[#a8e28c]"
               >
                 <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" className="text-[16px]" />
                 <span>Open WhatsApp chat now</span>

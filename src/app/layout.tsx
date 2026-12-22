@@ -12,6 +12,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { LenisProvider } from '@/components/LenisProvider';
 import { PageLoader } from '@/components/PageLoader';
+import { ThemeProvider } from '@/components/ThemeProvider';
 import { BRAND } from '@/data/academy';
 import { OG_IMAGE_PATH, SITE_URL } from '@/data/seo';
 
@@ -78,10 +79,17 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/assets/logo/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/assets/logo/favicon-96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/assets/logo/favicon-144.png', sizes: '144x144', type: 'image/png' },
+      { url: '/assets/logo/icon-192.png', sizes: '192x192', type: 'image/png' },
       { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/assets/logo/favicon.ico' },
     ],
-    apple: '/assets/logo/apple-touch-icon.png',
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/assets/logo/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
   openGraph: {
     type: 'website',
@@ -96,6 +104,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
+        type: 'image/jpeg',
         alt: 'Outdoor doubles pickleball courts at Lets Pickleball India in Kandivali East, Mumbai',
       },
     ],
@@ -130,17 +139,19 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <MotionConfig reducedMotion="user">
-          <LenisProvider>
-            <PageLoader />
-            <BookingProvider>
-              <SiteHeader />
-              <main id="top">{children}</main>
-              <SiteFooter />
-              <BookingBubble />
-            </BookingProvider>
-          </LenisProvider>
-        </MotionConfig>
+        <ThemeProvider>
+          <MotionConfig reducedMotion="user">
+            <LenisProvider>
+              <PageLoader />
+              <BookingProvider>
+                <SiteHeader />
+                <main id="top">{children}</main>
+                <SiteFooter />
+                <BookingBubble />
+              </BookingProvider>
+            </LenisProvider>
+          </MotionConfig>
+        </ThemeProvider>
         <Analytics />
         <SpeedInsights />
       </body>

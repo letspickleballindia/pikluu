@@ -54,15 +54,15 @@ export default function AboutPage() {
       />
 
       {/* Coaches Section (White) */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-20 dark:bg-[#0b1611] sm:py-24">
         <div className="lpi-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <RevealBlock className="lg:col-span-5">
-              <h2 className="font-editorial text-[clamp(36px,4.2vw,51.5px)] font-medium leading-[1.06] text-[#111b16]">
+              <h2 className="font-editorial text-[clamp(36px,4.2vw,51.5px)] font-medium leading-[1.06] text-[#111b16] dark:text-[#eef4ee]">
                 Direct on-court
-                <span className="block pl-0 text-[#56635c] sm:pl-8">guidance weekly</span>
+                <span className="block pl-0 text-[#56635c] dark:text-[#9cb1a5] sm:pl-8">guidance weekly</span>
               </h2>
-              <p className="mt-4 text-[20.5px] leading-[1.68] text-[#4e5b54]">
+              <p className="mt-4 text-[20.5px] leading-[1.68] text-[#4e5b54] dark:text-[#c2d0c7]">
                 Every batch, clinic, and weekend mixer is overseen by our certified coordinators,
                 keeping footwork, stroke consistency, and doubles tactics structured.
               </p>
@@ -77,17 +77,19 @@ export default function AboutPage() {
                   <HoverCard>
                     <article
                       className={`rounded-[20px] p-7 sm:p-8 ${
-                        idx === 0 ? 'bg-[#f3f8f3]' : 'bg-[#faf3e6]'
+                        idx === 0
+                          ? 'bg-[#f3f8f3] dark:bg-[#13261d]'
+                          : 'bg-[#faf3e6] dark:bg-[#231b15]'
                       }`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div>
-                          <p className="inline-flex flex-wrap items-center gap-2 text-[15.5px] font-semibold uppercase tracking-[0.12em] text-[#2d5634]">
+                          <p className="inline-flex flex-wrap items-center gap-2 text-[15.5px] font-semibold uppercase tracking-[0.12em] text-[#2d5634] dark:text-[#a8e28c]">
                             <FontAwesomeIcon icon={faUserTie} className="text-[12.5px]" />
                             <span>{coach.role}</span>
                             <FontAwesomeIcon icon={faCertificate} className="text-[12.5px]" />
                           </p>
-                          <h3 className="font-poster mt-2 text-[39px] font-bold leading-[1.0] text-[#111b16]">
+                          <h3 className="font-poster mt-2 text-[39px] font-bold leading-[1.0] text-[#111b16] dark:text-[#eef4ee]">
                             {coach.name}
                           </h3>
                         </div>
@@ -103,13 +105,13 @@ export default function AboutPage() {
                         </BookActionButton>
                       </div>
 
-                      <p className="mt-4 text-[20px] leading-[1.65] text-[#4e5b54]">{coach.bio}</p>
+                      <p className="mt-4 text-[20px] leading-[1.65] text-[#4e5b54] dark:text-[#c2d0c7]">{coach.bio}</p>
 
-                      <div className="mt-5 flex flex-wrap gap-2 border-t border-[#111b16]/10 pt-4">
+                      <div className="mt-5 flex flex-wrap gap-2 border-t border-[#111b16]/10 pt-4 dark:border-white/12">
                         {coach.specialties.map((spec) => (
                           <span
                             key={spec}
-                            className="rounded-full bg-white px-3.5 py-1 text-[16.5px] font-medium text-[#111b16]"
+                            className="rounded-full bg-white px-3.5 py-1 text-[16.5px] font-medium text-[#111b16] dark:bg-[#1c382a] dark:text-[#e8f0ea]"
                           >
                             {spec}
                           </span>
@@ -125,7 +127,7 @@ export default function AboutPage() {
       </section>
 
       {/* Deep Court Forest Stats Strip */}
-      <section className="bg-[#0f2119] py-16 sm:py-20 text-white">
+      <section className="bg-[#0f2119] py-16 text-white dark:bg-[#07100c] sm:py-20">
         <div className="lpi-container">
           <RevealStagger className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
             {STATS.map((stat) => {
@@ -148,14 +150,14 @@ export default function AboutPage() {
       </section>
 
       {/* Values Grid + Canopy Photo (Sage Chalk) */}
-      <section className="bg-[#f3f8f3] py-20 sm:py-24">
+      <section className="bg-[#f3f8f3] py-20 dark:bg-[#102019] sm:py-24">
         <div className="lpi-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <RevealBlock>
-                <h2 className="font-editorial text-[clamp(36px,4.2vw,51.5px)] font-medium leading-[1.06] text-[#111b16]">
+                <h2 className="font-editorial text-[clamp(36px,4.2vw,51.5px)] font-medium leading-[1.06] text-[#111b16] dark:text-[#eef4ee]">
                   Four standards
-                  <span className="block pl-0 text-[#56635c] sm:pl-8">we play by daily</span>
+                  <span className="block pl-0 text-[#56635c] dark:text-[#9cb1a5] sm:pl-8">we play by daily</span>
                 </h2>
               </RevealBlock>
 
@@ -164,16 +166,18 @@ export default function AboutPage() {
                   <RevealItem key={val.title} className="h-full">
                     <div
                       className={`h-full rounded-[16px] p-6 ${
-                        idx % 2 === 0 ? 'bg-white' : 'bg-[#ecfbe8]'
+                        idx % 2 === 0
+                          ? 'bg-white dark:bg-[#13261d]'
+                          : 'bg-[#ecfbe8] dark:bg-[#183326]'
                       }`}
                     >
-                      <p className="text-[16.5px] font-semibold uppercase tracking-[0.12em] text-[#2d5634]">
+                      <p className="text-[16.5px] font-semibold uppercase tracking-[0.12em] text-[#2d5634] dark:text-[#a8e28c]">
                         0{idx + 1}
                       </p>
-                      <h3 className="font-poster mt-2.5 text-[30px] font-bold text-[#111b16]">
+                      <h3 className="font-poster mt-2.5 text-[30px] font-bold text-[#111b16] dark:text-[#eef4ee]">
                         {val.title}
                       </h3>
-                      <p className="mt-2 text-[19.5px] leading-[1.6] text-[#4e5b54]">{val.rule}</p>
+                      <p className="mt-2 text-[19.5px] leading-[1.6] text-[#4e5b54] dark:text-[#c2d0c7]">{val.rule}</p>
                     </div>
                   </RevealItem>
                 ))}

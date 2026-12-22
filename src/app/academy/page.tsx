@@ -69,14 +69,14 @@ export default function AcademyPage() {
       <AcademyBatchesSection />
 
       {/* Coaching Formats + 3-step Method (Warm Cream Rally band) */}
-      <section className="bg-[#faf3e6] py-20 sm:py-24">
+      <section className="bg-[#faf3e6] py-20 dark:bg-[#181511] sm:py-24">
         <div className="lpi-container">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <RevealBlock>
-                <h2 className="font-editorial text-[clamp(36px,4.2vw,51.5px)] font-medium leading-[1.06] text-[#111b16]">
+                <h2 className="font-editorial text-[clamp(36px,4.2vw,51.5px)] font-medium leading-[1.06] text-[#111b16] dark:text-[#eef4ee]">
                   Group cohorts, private
-                  <span className="block pl-0 text-[#56635c] sm:pl-8">duos &amp; evaluations</span>
+                  <span className="block pl-0 text-[#56635c] dark:text-[#9cb1a5] sm:pl-8">duos &amp; evaluations</span>
                 </h2>
               </RevealBlock>
 
@@ -85,7 +85,9 @@ export default function AcademyPage() {
                   <RevealItem key={fmt.name}>
                     <div
                       className={`rounded-[16px] p-6 ${
-                        idx === 1 ? 'bg-[#0f2119] text-white' : 'bg-white text-[#111b16]'
+                        idx === 1
+                          ? 'bg-[#0f2119] text-white dark:border dark:border-[#d0f2bb]/18 dark:bg-[#07100c]'
+                          : 'bg-white text-[#111b16] dark:bg-[#231b15] dark:text-[#f5ebe0]'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -96,7 +98,7 @@ export default function AcademyPage() {
                           className={`rounded-full px-3 py-1 text-[15.5px] font-semibold uppercase tracking-[0.1em] ${
                             idx === 1
                               ? 'bg-[#d0f2bb] text-[#0f2119]'
-                              : 'bg-[#ecfbe8] text-[#2d5634]'
+                              : 'bg-[#ecfbe8] text-[#2d5634] dark:bg-[#1e3a2b] dark:text-[#d0f2bb]'
                           }`}
                         >
                           {fmt.tag}
@@ -104,7 +106,7 @@ export default function AcademyPage() {
                       </div>
                       <p
                         className={`mt-2.5 text-[20px] leading-[1.6] ${
-                          idx === 1 ? 'text-[#c7d3cc]' : 'text-[#4e5b54]'
+                          idx === 1 ? 'text-[#c7d3cc]' : 'text-[#4e5b54] dark:text-[#d6c8bc]'
                         }`}
                       >
                         {fmt.detail}
@@ -119,19 +121,19 @@ export default function AcademyPage() {
               <div className="lpi-zoom-frame aspect-[4/3] overflow-hidden rounded-[20px] bg-[#efe3cf]">
                 <PhotoImg photo={PHOTOS.hardcourtLines} className="h-full w-full object-cover" />
               </div>
-              <div className="rounded-[18px] bg-[#efe3cf] p-6">
-                <p className="text-[15.5px] font-semibold uppercase tracking-[0.14em] text-[#713a2a]">
+              <div className="rounded-[18px] bg-[#efe3cf] p-6 dark:bg-[#231b15]">
+                <p className="text-[15.5px] font-semibold uppercase tracking-[0.14em] text-[#713a2a] dark:text-[#e8b896]">
                   3-Step Method
                 </p>
                 <div className="mt-4 space-y-4">
                   {STEPS.map((s) => (
                     <div key={s.num} className="flex items-start gap-3.5">
-                      <span className="font-poster pt-0.5 text-[23px] font-bold leading-none text-[#713a2a]">
+                      <span className="font-poster pt-0.5 text-[23px] font-bold leading-none text-[#713a2a] dark:text-[#e8b896]">
                         {s.num}
                       </span>
                       <div>
-                        <p className="text-[20px] font-semibold text-[#111b16]">{s.title}</p>
-                        <p className="mt-0.5 text-[18.5px] leading-[1.55] text-[#5c4c44]">
+                        <p className="text-[20px] font-semibold text-[#111b16] dark:text-[#f5ebe0]">{s.title}</p>
+                        <p className="mt-0.5 text-[18.5px] leading-[1.55] text-[#5c4c44] dark:text-[#d6c8bc]">
                           {s.detail}
                         </p>
                       </div>
@@ -145,12 +147,12 @@ export default function AcademyPage() {
       </section>
 
       {/* Two Training Venues (White) */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-20 dark:bg-[#0b1611] sm:py-24">
         <div className="lpi-container">
           <RevealBlock>
-            <h2 className="font-editorial text-[clamp(36px,4.2vw,51.5px)] font-medium leading-[1.06] text-[#111b16]">
+            <h2 className="font-editorial text-[clamp(36px,4.2vw,51.5px)] font-medium leading-[1.06] text-[#111b16] dark:text-[#eef4ee]">
               Pick your
-              <span className="block pl-0 text-[#56635c] sm:pl-8">Kandivali East branch</span>
+              <span className="block pl-0 text-[#56635c] dark:text-[#9cb1a5] sm:pl-8">Kandivali East branch</span>
             </h2>
           </RevealBlock>
 
@@ -158,7 +160,7 @@ export default function AcademyPage() {
             {COURTS.map((court, idx) => (
               <RevealItem key={court.id} className="h-full">
                 <HoverCard className="h-full">
-                  <article className="flex h-full flex-col overflow-hidden rounded-[22px] bg-[#f3f8f3]">
+                  <article className="flex h-full flex-col overflow-hidden rounded-[22px] bg-[#f3f8f3] dark:bg-[#13261d]">
                     <div className="lpi-zoom-frame aspect-[16/10] w-full bg-[#dfe9dc]">
                       <PhotoImg
                         photo={idx === 0 ? PHOTOS.panoramicCourt : PHOTOS.coveredCanopy}
@@ -170,22 +172,22 @@ export default function AcademyPage() {
                         <span className="inline-flex items-center rounded-full bg-[#d0f2bb] px-3 py-1 text-[15.5px] font-semibold uppercase tracking-[0.1em] text-[#0f2119]">
                           {court.badge}
                         </span>
-                        <h3 className="font-poster mt-4 text-[34.5px] font-bold text-[#111b16]">
+                        <h3 className="font-poster mt-4 text-[34.5px] font-bold text-[#111b16] dark:text-[#eef4ee]">
                           {court.name}
                         </h3>
-                        <p className="mt-2 flex items-start gap-2 text-[19.5px] leading-[1.6] text-[#4e5b54]">
+                        <p className="mt-2 flex items-start gap-2 text-[19.5px] leading-[1.6] text-[#4e5b54] dark:text-[#c2d0c7]">
                           <FontAwesomeIcon
                             icon={faLocationDot}
-                            className="mt-1 shrink-0 text-[18px] text-[#2d5634]"
+                            className="mt-1 shrink-0 text-[18px] text-[#2d5634] dark:text-[#a8e28c]"
                           />
                           <span>{court.address}</span>
                         </p>
-                        <ul className="mt-4 space-y-2 border-t border-[#111b16]/10 pt-4 text-[18.5px] text-[#3f4d46]">
+                        <ul className="mt-4 space-y-2 border-t border-[#111b16]/10 pt-4 text-[18.5px] text-[#3f4d46] dark:border-white/12 dark:text-[#c2d0c7]">
                           {court.highlights.map((item) => (
                             <li key={item} className="flex items-start gap-2">
                               <FontAwesomeIcon
                                 icon={faCircleCheck}
-                                className="mt-0.5 shrink-0 text-[17.5px] text-[#2d5634]"
+                                className="mt-0.5 shrink-0 text-[17.5px] text-[#2d5634] dark:text-[#a8e28c]"
                               />
                               <span>{item}</span>
                             </li>

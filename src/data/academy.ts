@@ -10,6 +10,7 @@ export interface PhotoSpec {
   sizes: string;
   alt: string;
   pos?: string;
+  isRealPhoto?: boolean;
   creditBy: string;
   licence: string;
   licenceUrl: string;
@@ -19,61 +20,63 @@ export interface PhotoSpec {
 
 export const PHOTOS = {
   heroOutdoor: {
-    id: 'f192298876',
-    src: '/assets/img/photo-f192298876-1280.jpg',
-    srcSet: '/assets/img/photo-f192298876-960.jpg 960w, /assets/img/photo-f192298876-1280.jpg 1280w',
-    webpSrc: '/assets/img/photo-f192298876-1280.webp',
+    id: 'hero-aerial',
+    src: '/assets/img/hero-aerial-1280.jpg',
+    srcSet: '/assets/img/hero-aerial-1280.jpg 1280w',
+    webpSrc: '/assets/img/hero-aerial-1280.webp',
     webpSrcSet:
-      '/assets/img/photo-f192298876-480.webp 480w, /assets/img/photo-f192298876-768.webp 768w, /assets/img/photo-f192298876-960.webp 960w, /assets/img/photo-f192298876-1280.webp 1280w',
+      '/assets/img/hero-aerial-480.webp 480w, /assets/img/hero-aerial-768.webp 768w, /assets/img/hero-aerial-960.webp 960w, /assets/img/hero-aerial-1280.webp 1280w, /assets/img/hero-aerial-1600.webp 1600w',
     width: 1280,
-    height: 853,
+    height: 820,
     sizes: '100vw',
-    alt: 'Players contesting doubles points across two outdoor blue pickleball courts framed by palm trees',
-    pos: '68% 42%',
-    creditBy: 'Nenad Stojkovic',
-    licence: 'CC BY 2.0',
-    licenceUrl: 'https://creativecommons.org/licenses/by/2.0',
-    commonsPage:
-      'https://commons.wikimedia.org/wiki/File:Multiple_Paddle_tennis_players_engage_in_a_lively_match_on_blue_courts_surrounded_by_lush_greenery.jpg',
-    replaceNote: 'Outdoor floodlit courts at R&K Thakur Complex, Kandivali East during play',
+    alt: 'Aerial view of two outdoor blue pickleball courts framed by lush green trees and players contesting doubles points',
+    pos: '50% 52%',
+    isRealPhoto: true,
+    creditBy: 'Lets Pickleball India',
+    licence: 'Academy Asset',
+    licenceUrl: '',
+    commonsPage: '',
+    replaceNote: 'Academy aerial hero visual',
   },
   coveredCanopy: {
-    id: 'f171993075',
-    src: '/assets/img/photo-f171993075-960.jpg',
-    srcSet: '/assets/img/photo-f171993075-500.jpg 500w, /assets/img/photo-f171993075-960.jpg 960w',
-    webpSrc: '/assets/img/photo-f171993075-960.webp',
+    id: 'pick-a-net-wide',
+    src: '/assets/img/pick-a-net-wide-960.jpg',
+    srcSet: '/assets/img/pick-a-net-wide-960.jpg 960w',
+    webpSrc: '/assets/img/pick-a-net-wide-960.webp',
     webpSrcSet:
-      '/assets/img/photo-f171993075-480.webp 480w, /assets/img/photo-f171993075-768.webp 768w, /assets/img/photo-f171993075-960.webp 960w',
-    thumbWebp: '/assets/img/photo-f171993075-200.webp',
+      '/assets/img/pick-a-net-wide-480.webp 480w, /assets/img/pick-a-net-wide-768.webp 768w, /assets/img/pick-a-net-wide-960.webp 960w',
+    thumbWebp: '/assets/img/pick-a-net-wide-200.webp',
     width: 960,
-    height: 636,
+    height: 720,
     sizes: '(max-width: 1023px) 100vw, 50vw',
-    alt: 'Covered all-weather court under a high white canopy with overhead floodlights and greenery beyond',
-    pos: '50% 52%',
-    creditBy: 'Samson Ssemakadde',
-    licence: 'CC0',
-    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    commonsPage: 'https://commons.wikimedia.org/wiki/File:Padel_Court_in_Nsambya.jpg',
+    alt: 'Covered all-weather pickleball courts at Pick-A-Net, Thakur Village, Kandivali East with overhead floodlights and dual nets',
+    pos: '50% 58%',
+    isRealPhoto: true,
+    creditBy: 'Lets Pickleball India',
+    licence: 'Original Venue Photo',
+    licenceUrl: '',
+    commonsPage: '',
     replaceNote: 'Pick-A-Net covered monsoon court wing at Thakur Village, Kandivali East',
   },
   coveredTraining: {
-    id: 'f171993032',
-    src: '/assets/img/photo-f171993032-960.jpg',
-    srcSet: '/assets/img/photo-f171993032-960.jpg 960w',
-    webpSrc: '/assets/img/photo-f171993032-960.webp',
+    id: 'pick-a-net-court',
+    src: '/assets/img/pick-a-net-court-960.jpg',
+    srcSet: '/assets/img/pick-a-net-court-960.jpg 960w',
+    webpSrc: '/assets/img/pick-a-net-court-960.webp',
     webpSrcSet:
-      '/assets/img/photo-f171993032-480.webp 480w, /assets/img/photo-f171993032-768.webp 768w, /assets/img/photo-f171993032-960.webp 960w',
-    thumbWebp: '/assets/img/photo-f171993032-200.webp',
+      '/assets/img/pick-a-net-court-480.webp 480w, /assets/img/pick-a-net-court-768.webp 768w, /assets/img/pick-a-net-court-960.webp 960w',
+    thumbWebp: '/assets/img/pick-a-net-court-200.webp',
     width: 960,
-    height: 636,
+    height: 720,
     sizes: '(max-width: 1023px) 100vw, 50vw',
-    alt: 'Players drilling across covered blue courts lit by warm orange floodlight posts',
-    pos: '52% 55%',
-    creditBy: 'Samson Ssemakadde',
-    licence: 'CC0',
-    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    commonsPage: 'https://commons.wikimedia.org/wiki/File:Padel_court.jpg',
-    replaceNote: 'Morning or evening coaching batch running under the Pick-A-Net canopy',
+    alt: 'Angled view of Pick-A-Net covered pickleball court in Thakur Village showing blue kitchen zone, cushioned acrylic surface, net, and floodlights',
+    pos: '50% 58%',
+    isRealPhoto: true,
+    creditBy: 'Lets Pickleball India',
+    licence: 'Original Venue Photo',
+    licenceUrl: '',
+    commonsPage: '',
+    replaceNote: 'Pick-A-Net covered court angle at Thakur Village, Kandivali East',
   },
   panoramicCourt: {
     id: 'f178004984',
@@ -287,6 +290,10 @@ export interface CoachProfile {
   role: string;
   bio: string;
   specialties: string[];
+  portraitSrc: string;
+  portraitWidth: number;
+  portraitHeight: number;
+  portraitAlt: string;
 }
 
 export const COACHES: CoachProfile[] = [
@@ -302,6 +309,10 @@ export const COACHES: CoachProfile[] = [
       'Footwork & Court Positioning',
       'Video Stroke Analysis',
     ],
+    portraitSrc: '/assets/coaches/sameer-shinde.webp',
+    portraitWidth: 533,
+    portraitHeight: 760,
+    portraitAlt: 'Head Coach Sameer Shinde holding a yellow outdoor pickleball',
   },
   {
     key: 'onkar',
@@ -314,6 +325,10 @@ export const COACHES: CoachProfile[] = [
       'Corporate Events & Team Clinics',
       'Dinking & Kitchen / Net Play',
     ],
+    portraitSrc: '/assets/coaches/onkar-gurav.webp',
+    portraitWidth: 474,
+    portraitHeight: 760,
+    portraitAlt: 'Head Coach Onkar Gurav in pickleball coaching jersey',
   },
 ];
 
