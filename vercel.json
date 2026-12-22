@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.pikluu.com" }],
+      "destination": "https://pikluu.com/:path*",
+      "permanent": true
+    },
     { "source": "/court", "destination": "/academy", "permanent": true },
     { "source": "/court/", "destination": "/academy", "permanent": true },
     { "source": "/courts", "destination": "/academy", "permanent": true },
