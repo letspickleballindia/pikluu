@@ -7,7 +7,6 @@ import { faArrowRight } from '@/lib/icons';
 import type { PhotoSpec } from '@/data/academy';
 import { BookActionButton } from './BookActionButton';
 import type { BookingPrefill } from './BookingContext';
-import { LPI_EASE } from './MotionPrimitives';
 
 interface SubpageHeroProps {
   eyebrow: string;
@@ -71,9 +70,8 @@ export function SubpageHero({
               {lead}
             </motion.p>
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.46, delay: 0.16, ease: LPI_EASE }}
               className="mt-8 flex flex-wrap items-center gap-3"
             >
               <BookActionButton className="lpi-pill-forest" prefill={ctaPrefill}>
@@ -88,9 +86,8 @@ export function SubpageHero({
             </motion.div>
             {facts && facts.length > 0 ? (
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.44, delay: 0.2, ease: LPI_EASE }}
                 className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#111b16]/12 pt-5 text-[18px] font-medium text-[#2d5634] dark:border-white/14 dark:text-[#a8e28c]"
               >
                 {facts.map((fact) => (

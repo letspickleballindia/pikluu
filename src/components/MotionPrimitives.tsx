@@ -17,20 +17,20 @@ interface RevealBlockProps extends HTMLMotionProps<'div'> {
   duration?: number;
 }
 
-/** GPU-composited scroll reveal (transform + opacity only, animates once). */
+/** GPU-composited scroll reveal (content stays opacity:1 so SSR, Googlebot, and full-page screenshots never show blank bands). */
 export function RevealBlock({
   children,
   delay = 0,
-  y = 18,
-  duration = 0.5,
+  y = 14,
+  duration = 0.42,
   className,
   ...rest
 }: RevealBlockProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 1, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={LPI_VIEWPORT}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration, delay, ease: LPI_EASE }}
       className={className}
       {...rest}
@@ -47,7 +47,7 @@ interface RevealStaggerProps extends HTMLMotionProps<'div'> {
 
 export function RevealStagger({
   children,
-  stagger = 0.06,
+  stagger = 0.05,
   className,
   ...rest
 }: RevealStaggerProps) {
@@ -55,7 +55,7 @@ export function RevealStagger({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={LPI_VIEWPORT}
+      viewport={{ once: true, amount: 'some' }}
       variants={{
         hidden: {},
         visible: { transition: { staggerChildren: stagger } },
@@ -76,15 +76,15 @@ interface RevealItemProps extends HTMLMotionProps<'div'> {
 
 export function RevealItem({
   children,
-  y = 16,
-  duration = 0.45,
+  y = 12,
+  duration = 0.38,
   className,
   ...rest
 }: RevealItemProps) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y },
+        hidden: { opacity: 1, y },
         visible: {
           opacity: 1,
           y: 0,
